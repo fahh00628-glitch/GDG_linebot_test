@@ -26,7 +26,7 @@ firebase_initialized = False
 if firebase_cred_str:
 cred_dict = json.loads(firebase_cred_str)
 cred = credentials.Certificate(cred_dict)
-initialize_app(cred)
+firebase_admin.initialize_app(cred)
 db = firestore.client()
 firebase_initialized = True
 else:
@@ -73,7 +73,7 @@ def callback():
     return 'OK'
 
 # 設置一個事件處理器來處理 TextMessage 事件
-@handler.add(MessageEvent, message=TextMessage)  ooooooooooooooook\p[[[[[[[[[[[[[[[[[[[[[[[[n
+@handler.add(MessageEvent, message=TextMessage)
 def handle_message(event: Event):
     if event.message.type == "text":
         user_message = event.message.text
