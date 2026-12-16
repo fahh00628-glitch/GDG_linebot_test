@@ -60,14 +60,17 @@ def callback():
 # 設置一個事件處理器來處理 TextMessage 事件
 @handler.add(MessageEvent, message=TextMessage)
 def handle_message(event: Event):
-    if event.message.type == "text":
-        user_message = event.message.text  # 使用者的訊息
-        app.logger.info(f"收到的訊息: {user_message}")
 
-       response = model.generate_content(
-           f"請一律使用臺灣繁體中文回答。\n\n{user_message}"
-       )
-       reply_text = (response.text if response else "抱歉，我無法回答這個問題。"
+if event.message.type == "text":
+            user_message = event.message.text  # 使用者的訊息
+            app.logger.info(f"收到的訊息: {user_message}")
+
+            response = model.generate_content(
+                f"請一律使用臺灣繁體中文回答。\n\n{user_message}"
+            )
+            reply_text = (
+                response.text if response else "抱歉，我無法回答這個問題。"
+            )
     
         line_bot_api.reply_message(
             event.reply_token,
