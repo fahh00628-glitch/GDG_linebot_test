@@ -73,10 +73,7 @@ def callback():
     return 'OK'
 
 # 設置一個事件處理器來處理 TextMessage 事件
-@handler.add(MessageEvent, message=TextMessage)
-def handle_message(event: Event):
-# 設置一個事件處理器來處理 TextMessage 事件
-@handler.add(MessageEvent, message=TextMessage)
+@handler.add(MessageEvent, message=TextMessage)  ooooooooooooooook\p[[[[[[[[[[[[[[[[[[[[[[[[n
 def handle_message(event: Event):
     if event.message.type == "text":
         user_message = event.message.text
@@ -102,7 +99,7 @@ def handle_message(event: Event):
 
         history.append({"user": user_message, "gemini_reply": reply_text})
         doc_address.set({"record": history})
-```[cite: 15]
+
 # 應用程序入口點
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
