@@ -24,13 +24,13 @@ firebase_cred_str = os.getenv("FIREBASE_KEY")
 firebase_initialized = False
 
 if firebase_cred_str:
-cred_dict = json.loads(firebase_cred_str)
-cred = credentials.Certificate(cred_dict)
-firebase_admin.initialize_app(cred)
-db = firestore.client()
-firebase_initialized = True
+    cred_dict = json.loads(firebase_cred_str)
+    cred = credentials.Certificate(cred_dict)
+    firebase_admin.initialize_app(cred)
+    db = firestore.client()
+    firebase_initialized = True
 else:
-raise ValueError("未設定 FIREBASE_KEY")
+    raise ValueError("未設定 FIREBASE_KEY")
 
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 model = genai.GenerativeModel("gemini-3.1-flash-lite")
